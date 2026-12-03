@@ -13,7 +13,7 @@ app.use(cookieParser());
 
 // root route
 app.get("/", (req: Request, res: Response) => {
-     res.send("Hello Next Level Developers");
+     res.send("Hello Next Level Developers!");
 })
 
 export default app;
