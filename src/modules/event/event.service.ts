@@ -33,7 +33,42 @@ const getEvents = async() => {
      return result?.rows
 }
 
+// getEventById
+const getEventById = async(id: string) => {
+     const existing_event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
+
+     if(existing_event?.rowCount === 0) {
+          throw new AppError("Event not found!", 404)
+     }
+     const event = existing_event?.rows[0];
+
+     // event_organizer_id
+     const event_organizer_id = existing_event?.rows[0]?.organizer_id;
+
+     // get organizer
+     const organizer = await pool.query(`SELECT * FROM users WHERE id=$1`, [event_organizer_id]);
+     const organizer_user = organizer?.rows[0];
+     if(organizer_user) {
+          delete organizer_user?.password;
+          delete organizer_user?.role;
+          delete organizer_user?.created_at;
+          delete organizer_user?.updated_at;
+     }
+     
+     const { created_at, updated_at, ...rest } = event;
+     const result = {
+          ...rest,
+          organizer: {
+               ...organizer_user
+          },
+          created_at,
+          updated_at
+     }
+     return result;
+}
+
 export const eventService = {
      createEvent,
      getEvents,
+     getEventById,
 }

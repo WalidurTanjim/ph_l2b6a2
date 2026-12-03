@@ -34,9 +34,26 @@ const getEvents = async(req: Request, res: Response, next: NextFunction) => {
           console.error("Get events error ctrl:", err);
           next(err);
      }
-}    
+}
+
+// getEventById
+const getEventById = async(req: Request, res: Response, next: NextFunction) => {
+     try{
+          const result = await eventService?.getEventById(req?.params?.id as string);
+
+          return res.status(200).json({
+               success: true,
+               message: "Event retrieved successfully",
+               data: result
+          })
+     }catch(err) {
+          console.error("Get event by id error ctrl:", err);
+          next(err);
+     }
+}
 
 export const eventController = {
      createEvent,
      getEvents,
+     getEventById,
 }
