@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
 import { authRoute } from "./modules/auth/auth.route.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { eventRoute } from "./modules/event/event.route.js";
 
 const app: Application = express();
 
@@ -18,8 +19,11 @@ app.get("/", (req: Request, res: Response) => {
      res.send("Hello Next Level Developers!");
 })
 
-// auth router
+// auth route
 app.use("/api/v1/auth", authRoute);
+
+// event route
+app.use("/api/v1/events", eventRoute);
 
 // 404 not found route
 app.use((req, res) => {
