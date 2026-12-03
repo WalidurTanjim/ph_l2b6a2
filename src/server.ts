@@ -1,11 +1,12 @@
 import app from "./app.js";
+import initDB from "./config/db.js";
 import config from "./config/index.js";
 
 const port = config?.PORT;
 
 const startServer = async() => {
      try{
-          // await initDB();
+          await initDB();
 
           app.listen(port, () => {
                console.log(`Server is running on port ${port}`);
