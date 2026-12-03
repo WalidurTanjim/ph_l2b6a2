@@ -22,6 +22,18 @@ const createEvent = async(payload: CreateEvent, user_id: string) => {
      return result?.rows[0]; 
 }
 
+// getEvents
+const getEvents = async() => {
+     const result = await pool.query(`SELECT * FROM events`);
+
+     if(result?.rowCount === 0) {
+          throw new AppError("Events unavailable", 404)
+     }
+
+     return result?.rows
+}
+
 export const eventService = {
      createEvent,
+     getEvents,
 }

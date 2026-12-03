@@ -1,0 +1,7 @@
+import express from "express";
+import { eventController } from "./event.controller.js";
+import auth from "../../middleware/auth.middleware.js";
+const router = express?.Router();
+// routes
+router.post("/", auth("organizer"), eventController?.createEvent);
+export const eventRoute = router;
