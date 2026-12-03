@@ -5,5 +5,6 @@ const router = express?.Router();
 
 // routes
 router.post("/signup", authController?.signup);
+router.post("/login", authController?.signin);
 
 export const authRoute = router;
