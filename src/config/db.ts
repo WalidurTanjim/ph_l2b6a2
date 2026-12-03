@@ -1,7 +1,7 @@
 import { Pool } from "pg";
 import config from "./index.js";
 
-const pool = new Pool({
+export const pool = new Pool({
      connectionString: config?.CONNECTION_STRING
 });
 
