@@ -6,5 +6,6 @@ import auth from "../../middleware/auth.middleware.js";
 const router = express?.Router();
 
 router.post("/", auth("attendee", "organizer"), bookingController?.createBooking);
+router.get("/:id", auth("attendee", "organizer"), bookingController?.getBookingByUserId);
 
 export const bookingRoute = router;
