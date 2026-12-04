@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import { authRoute } from "./modules/auth/auth.route.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { eventRoute } from "./modules/event/event.route.js";
+import { bookingRoute } from "./modules/booking/booking.route.js";
 
 const app: Application = express();
 
@@ -24,6 +25,9 @@ app.use("/api/v1/auth", authRoute);
 
 // event route
 app.use("/api/v1/events", eventRoute);
+
+// booking route
+app.use("/api/v1/bookings", bookingRoute);
 
 // 404 not found route
 app.use((req, res) => {
