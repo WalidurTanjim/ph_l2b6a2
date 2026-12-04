@@ -85,11 +85,59 @@ const getBookingByUserId = async(user_id: string) => {
           }
      }));
 
-     // console.log("Booking result srv:", result);
      return result;
 }
 
-export const bookingService = {
+// cancelBooking
+const cancelBooking = async(id: string, user_id: string) => {
+     if(!id) {
+          throw new AppError("Validation failure", 400)
+     }
+
+     // find booking by id
+     const existing_booking = await pool.query(`SELECT * FROM bookings WHERE id=$1`, [id]);
+
+     if(existing_booking?.rowCount === 0) {
+          throw new AppError("Booking not found!", 404)
+     }
+
+     const booking = existing_booking?.rows[0];
+
+     if(booking?.attendee_id !== user_id) {
+          throw new AppError('Forbidden. User not same', 403)
+     }
+
+     if(booking?.status === "cancelled") {
+          throw new AppError("Conflict", 409) 
+     }
+
+     // find event by event_id
+     const existing_event = await pool.query(`SELECT * FROM events WHERE id=$1`, [booking?.event_id]);
+
+     if(existing_event?.rowCount === 0) {
+          throw new AppError("Event not found!", 404)
+     }
+
+     const event = existing_event?.rows[0];
+
+     // check date
+     const now = new Date();
+     if(event?.date <= now) {
+          throw new AppError("a booking cannot be cancelled after the event has started", 400)
+     }
+
+     const booking_result = await pool.query(`UPDATE bookings SET status=$1 WHERE id=$2 RETURNING *`, ['cancelled', id]);
+
+     if(booking_result?.rowCount !== 0) {
+          const updated_total_seats = event?.available_seats + booking?.tickets_booked;
+          await pool.query(`UPDATE events SET available_seats=$1 WHERE id=$2 RETURNING *`, [updated_total_seats, booking?.event_id]);
+     }
+
+     return booking_result?.rows[0];
+}
+
+export const bookingService = { 
      createBooking,
      getBookingByUserId,
+     cancelBooking
 }

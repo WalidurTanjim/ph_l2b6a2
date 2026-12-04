@@ -21,7 +21,6 @@ const createBooking = async(req: Request, res: Response, next: NextFunction) => 
 const getBookingByUserId = async(req: Request, res: Response, next: NextFunction) => {
      try{
           const result = await bookingService?.getBookingByUserId(req?.user?.id);
-          // console.log("Get booking result:", result);
 
           return res.status(200).json({
                success: true,
@@ -34,7 +33,26 @@ const getBookingByUserId = async(req: Request, res: Response, next: NextFunction
      }
 }
 
+// cancelBooking
+const cancelBooking = async(req: Request, res: Response, next: NextFunction) => {
+     console.log("params:", req?.params?.id);
+     try{
+          const result = await bookingService?.cancelBooking(req?.params?.id as string, req?.user?.id);
+          console.log("Cancel booking by id ctrl:", result)
+
+          return res.status(200).json({
+               success: true,
+               message: "Booking cancelled successfully",
+               data: result
+          })
+     }catch(err) {
+          console.error("Booking cancel err ctrl:", err);
+          next(err);
+     }
+}
+
 export const bookingController = {
      createBooking,
      getBookingByUserId,
+     cancelBooking
 }
