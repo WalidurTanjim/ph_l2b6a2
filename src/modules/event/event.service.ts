@@ -67,8 +67,18 @@ const getEventById = async(id: string) => {
      return result;
 }
 
+// deleteEvent
+const deleteEvent = async(id: string) => {
+     const result = await pool.query(`DELETE FROM events WHERE id=$1`, [id]);
+
+     if(result?.rowCount === 0) {
+          throw new AppError("Event not found!", 404);
+     }
+}
+
 export const eventService = {
      createEvent,
      getEvents,
      getEventById,
+     deleteEvent
 }
