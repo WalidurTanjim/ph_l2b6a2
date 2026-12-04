@@ -8,6 +8,6 @@ const router = express?.Router();
 router.post("/", auth("organizer"), eventController?.createEvent);
 router.get("/", eventController?.getEvents);
 router.get("/:id", eventController?.getEventById);
-// router.delete("/:id", auth("organizer"), eventController?.deleteEvent);
+router.delete("/:id", auth("organizer"), eventController?.deleteEvent);
 
 export const eventRoute = router;

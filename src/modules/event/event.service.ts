@@ -69,11 +69,32 @@ const getEventById = async(id: string) => {
 
 // deleteEvent
 const deleteEvent = async(id: string) => {
-     const result = await pool.query(`DELETE FROM events WHERE id=$1`, [id]);
+     // find event by id
+     const existing_event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
 
-     if(result?.rowCount === 0) {
+     if(existing_event?.rowCount === 0) {
           throw new AppError("Event not found!", 404);
      }
+     const event = existing_event?.rows[0];
+
+     // find bookings of this event with id 
+     const existing_bookings = await pool.query(`SELECT * FROM bookings WHERE event_id=$1`, [existing_event?.rows[0]?.id]);
+
+     if(existing_bookings?.rowCount === 0) {
+          throw new AppError("Booking not found!", 404)
+     }
+     const bookings = existing_bookings?.rows;
+     
+     if(bookings.length > 0) {
+          bookings?.map(booking => {
+               if(booking?.status === "confirmed") {
+                    throw new AppError("Event has confirmed bookings", 400)
+               }
+          })
+     }
+
+     const result = await pool.query(`DELETE FROM events WHERE id=$1`, [id]);
+     return result?.rows[0];
 }
 
 export const eventService = {

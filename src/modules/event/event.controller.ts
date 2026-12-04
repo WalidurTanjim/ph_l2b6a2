@@ -56,6 +56,13 @@ const getEventById = async(req: Request, res: Response, next: NextFunction) => {
 const deleteEvent = async(req: Request, res: Response, next: NextFunction) => {
      try{
           const result = await eventService?.deleteEvent(req?.params?.id as string);
+          // console.log("delete event ctrl:", result)
+
+          return res.status(200).json({
+               success: true,
+               message: "Event deleted successfully",
+               data: null
+          })
      }catch(err) {
           console.error("Get event by id error ctrl:", err);
           next(err);
